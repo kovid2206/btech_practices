@@ -1,0 +1,63 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.Scanner;
+class Tree{      //Creating a tree node
+    int data;
+    Tree left=null;
+    Tree right=null;
+    Tree(int a){
+        data=a;
+    }
+}
+class Main {
+    static int n=0,s=0,g=0,l=0,leaf=0,oc=0,tc=0,a;
+    static boolean b=false;
+    public static void traversal(Tree node){
+        if(node==null){
+            return;
+        }
+        else{
+            n++;   //Counting number of nodes in tree
+            s+=node.data;  //Counting Sum of nodes in tree
+            if(node.data>g)
+                   g=node.data;   //Counting greatest element in tree
+            if(node.data<l || n==1){
+                  l=node.data;}  //Counting smallest element in tree
+            
+            if(node.left==null && node.right==null)
+                   leaf++;    //Counting leaf element in tree;
+            else if(node.left==null || node.right==null)
+                   oc++;     //Counting single child element in tree;
+            else
+                tc++;   //Counting double element in tree;
+            if(a==node.data)
+                b=true;    //Searching a given element in tree
+            traversal(node.left);
+            traversal(node.right);
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Give number for search");
+        a=sc.nextInt();
+        Tree t=new Tree(5);
+        t.right=new Tree(6);
+        t.left=new Tree(4);
+        t.right.right=new Tree(8);
+      
+        t.left.left=new Tree(3);
+        t.left.right=new Tree(11);
+        traversal(t);
+        System.out.println("number of nodes:"+n);
+        System.out.println("Sum of all nodes:"+s);
+        System.out.println("Greatest element:"+g);
+        System.out.println("Smallest element:"+l);
+        System.out.println("Number of leaf node:"+leaf);
+        System.out.println("Number of Single child node:"+oc);
+        System.out.println("Number of two child node:"+tc);
+        if(b)
+           System.out.println(a+" found");
+        else
+            System.out.println(a+" Not found");
+    }
+}
