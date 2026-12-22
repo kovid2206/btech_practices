@@ -17,6 +17,23 @@ public abstract class Transaction {
         System.out.println("Date:"+date);
         System.out.println("Description:"+description);
     }
+    public int getTransactionId(){
+        return transactionId;
+    }
+    public double getAmount(){
+        return amount;
+    }
+    public String getCategory(){
+        return category;
+    }
+    public String getDate(){
+        return date;
+    }
+    public String getDescription(){
+        return description;
+    }
+    
+
     
 }
 
